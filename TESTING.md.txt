@@ -1,0 +1,40 @@
+#This file is the peoof of testing 
+#testing documentation 
+
+
+# how to run test
+
+1. src folder 
+2. Run the executable pointing to the test files in the `tests/` directory:
+   `./denoise ../tests/small_test.txt ../tests/output.txt mean 1`
+
+## Test Case 1: Small Matrix (Manual Verification)
+**Input:** A 4x5 matrix with scattered 200s (noise) and 10s (background).
+**Outcome:** success calculated the mean of the 3x3 neighborhood. For example, the pixel at [1,1] changed from 200 to 31.
+**Math:** (200 + 10*8) / 9 = 280 / 9 ≈ 31.
+
+## Test Case 2: Impulse Noise (Salt and Pepper)
+**Input:** Random high-value pixels (255) surrounded by low-value pixels (0).
+**Outcome:** The Mean filter effectively "smeared" the high-intensity noise into the background, reducing the sharp contrast and smoothing the image.
+
+## Test Case 3: Edge/Border Behavior
+**Goal:** Ensure pixels on the edge are not modified.
+**Observation:**
+Input row 3: `10 200 10 200 10`
+Output row 3: `10 200 10 200 10`
+**Result:** Passed. The border values remained identical to the input, confirming the "Ignore Borders" policy works as intended.
+
+
+## Demo Output
+Below is the output from running the program on the provided small test case:
+
+```text
+waleska@wales-laptop:~/EECE2140_MP3/src$ g++ main.cpp -o denoise
+waleska@wales-laptop:~/EECE2140_MP3/src$ ./denoise ../tests/small_test.txt ../tests/output.txt mean 1
+Denoising complete using mean for 1 iterations.
+waleska@wales-laptop:~/EECE2140_MP3/src$ cat ../tests/output.txt
+4 5
+10 10 10 10 10
+10 31 52 31 10
+10 52 94 52 10
+10 200 10 200 10
